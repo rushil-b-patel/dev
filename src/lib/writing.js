@@ -1,9 +1,7 @@
 import fs from "fs";
 import path from "path";
 import yaml from "js-yaml";
-import { textToId, formatPostDate } from "./utils.js";
-
-export { textToId, formatPostDate };
+import { textToId } from "./utils.js";
 
 const WRITING_DIR = path.join(process.cwd(), "content/writing");
 
@@ -34,21 +32,19 @@ export function extractHeadings(markdown) {
     let match;
     while ((match = regex.exec(markdown)) !== null) {
         const level = match[1].length;
-        const raw = match[2].trim();
-        if (/^agenda\s*:/i.test(raw)) continue;
-        const text = stripMarkdownSyntax(raw);
+        const text = stripMarkdownSyntax(match[2].trim());
         headings.push({ level, text, id: textToId(text) });
     }
     return headings;
 }
 
 export function getAllPosts() {
-    const files = fs.readdirSync(WRITING_DIR).filter((f) => f.endsWith(".md") || f.endsWith(".mdx"));
+    const files = fs.readdirSync(WRITING_DIR).filter((f) => f.endsWith(".md"));
     const posts = files.map((file) => {
         const raw = fs.readFileSync(path.join(WRITING_DIR, file), "utf-8");
         const { data, content } = parseFrontmatter(raw);
         if (!data.title || !data.date) return null;
-        const slug = data.slug || file.replace(/\.mdx?$/, "");
+        const slug = data.slug || file.replace(/\.md$/, "");
         const str = (value) => (value ? String(value) : "");
         return { slug: String(slug), title: String(data.title), date: String(data.date), updated: str(data.updated), description: str(data.description), cover: str(data.cover), frames: str(data.frames), content, readingMinutes: readingMinutes(content) };
     }).filter(Boolean);

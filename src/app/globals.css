@@ -1,3 +1,4 @@
+/* Hallmark · genre: editorial · macrostructure: Index-First (kept) · theme: house (warm paper, saffron accent, Geist + Google Sans) · enrichment: none · pre-emit critique: P4 H5 E5 S4 R5 V3 */
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
@@ -23,7 +24,6 @@ html.light {
     --text-primary: oklch(24% 0.012 50);
     --text-secondary: oklch(37% 0.01 50);
     --text-muted: oklch(51% 0.01 50);
-    --text-inverse: oklch(98% 0.004 60);
     --saffron: oklch(56% 0.13 40);
     --rule: oklch(91% 0.006 60);
     --surface: oklch(96.5% 0.004 60);
@@ -34,7 +34,6 @@ html.dark {
     --text-primary: oklch(95% 0.005 60);
     --text-secondary: oklch(85% 0.005 55);
     --text-muted: oklch(68% 0.008 50);
-    --text-inverse: oklch(24% 0.012 50);
     --saffron: oklch(65% 0.12 40);
     --rule: oklch(28% 0.008 50);
     --surface: oklch(23% 0.008 50);
@@ -94,10 +93,6 @@ html.dark .social-brand {
     color: var(--text-muted);
 }
 
-@utility text-app-inverse {
-    color: var(--text-inverse);
-}
-
 @utility link-app {
     color: var(--text-muted);
     transition: color 0.2s var(--ease);
@@ -113,6 +108,19 @@ html.dark .social-brand {
     transition: opacity 0.2s var(--ease);
     &:hover {
         opacity: 0.8;
+    }
+}
+
+/* Every homepage section title: lighter than the h1, and a hairline runs to the row's end
+   (or to Pagination). No margin: each list's first py-4 row is the gap, so heading->content
+   spacing is identical in every section. */
+@utility section-title {
+    @apply flex flex-1 items-center gap-3 text-2xl font-medium tracking-tight;
+    &::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background-color: var(--rule);
     }
 }
 

@@ -16,7 +16,7 @@ export default function GithubContributions() {
     useEffect(() => setMounted(true), []);
 
     return (
-        <section id="Contributions" className="mt-10">
+        <section id="Contributions">
             <div className="rounded-xl border border-rule px-3 py-4">
                 <div className="w-full flex justify-center select-none">
                     <div className="w-full max-w-full overflow-x-auto [scrollbar-width:thin]">

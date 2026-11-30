@@ -3,16 +3,18 @@ import SocialMedia from "@/components/SocialMedia";
 
 export default function Intro() {
     return (
-        <div>
-            <div className="flex justify-between">
-                <div className="flex flex-col gap-2">
+        // mb-4 matches the trailing py-4 of the list sections, so every gap above a section title is equal.
+        <div className="mb-4">
+            <div className="flex flex-wrap justify-between gap-y-2">
+                {/* Mobile: `contents` frees the role row to wrap under the photo at full width. */}
+                <div className="contents md:flex md:flex-col md:gap-2">
                     {/* Real spaces: crawlers don't see CSS-only spacing. */}
-                    <h1 className="text-2xl md:text-4xl font-medium leading-tight">
+                    <h1 className="text-2xl md:text-4xl font-medium leading-tight tracking-tight">
                         <span className="block md:inline">Rushil</span>{" "}
                         <span className="block md:inline">Bhaveshkumar</span>{" "}
                         <span className="block md:inline">Patel</span>
                     </h1>
-                    <div className="flex flex-col md:flex-row md:justify-between">
+                    <div className="order-last md:order-none w-full flex items-center justify-between">
                         <p className="md:text-lg whitespace-nowrap">Full Stack Engineer</p>
                         <SocialMedia />
                     </div>

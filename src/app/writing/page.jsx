@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { formatPostDate, getAllPosts } from "@/lib/writing";
+import { getAllPosts } from "@/lib/writing";
+import { formatPostDate } from "@/lib/utils";
 import { SITE_URL, PERSON_ID, WEBSITE_ID, pageMetadata, breadcrumbs } from "@/config/site";
 
 export const metadata = pageMetadata({
